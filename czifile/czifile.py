@@ -6578,9 +6578,7 @@ def convert_bgr48_bgra32(data: NDArray[Any], /) -> NDArray[Any]:
 
 def convert_bgra32_bgr48(data: NDArray[Any], /) -> NDArray[Any]:
     """Return BGR48 from BGRA32."""
-    data = data[..., :3].astype(numpy.uint16)
-    data <<= 8
-    return data
+    return data[..., :3].astype(numpy.uint16)
 
 
 def convert_gray8_bgr48(data: NDArray[Any], /) -> NDArray[Any]:
