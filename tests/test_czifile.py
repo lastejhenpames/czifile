@@ -951,6 +951,17 @@ def test_convert_pixeltype_saturate() -> None:
     assert func(-bgr96)[0, 0, 0] == 0
 
 
+def test_convert_bgra32_bgr48() -> None:
+    """Test BGRA32 to BGR48 widening preserves values like BGR24."""
+    convert = CONVERT_PIXELTYPE
+    bgra32 = numpy.array([[[10, 20, 30, 255]]], numpy.uint8)
+    func = convert[CziPixelType.BGRA32, CziPixelType.BGR48]
+    assert func(bgra32).tolist() == [[[10, 20, 30]]]
+    bgr24 = numpy.array([[[10, 20, 30]]], numpy.uint8)
+    func = convert[CziPixelType.BGR24, CziPixelType.BGR48]
+    assert func(bgr24).tolist() == [[[10, 20, 30]]]
+
+
 def test_subblock_data_systemraw() -> None:
     """Test SYSTEMRAW subblock is read only if data size matches."""
     filename = DATA / 'Test.czi'
